@@ -1,2 +1,11 @@
 __pycache__/
 *.pyc
+venv/
+models/
+history.jsonl
+*.log
+.env*
+*.wav
+*.ogg
+*.m4a
+*.mp3

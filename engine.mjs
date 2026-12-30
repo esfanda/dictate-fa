@@ -1,6 +1,7 @@
 // Offline Persian speech engine: a long-lived child process of dictation.py.
 // Wraps tinyasr's C/WASM API (streaming session + full-file decode).
 // Runs with no network access.
+// Parts are adapted from engine.js in lombalo/persian-lombalo-live (GPL-3.0-or-later), modified 2026.
 //
 // stdin: binary frames, 1 type byte + uint32 LE payload length + payload.
 //   'S'  start a streaming session

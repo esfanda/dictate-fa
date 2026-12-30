@@ -33,7 +33,7 @@ winget install OpenJS.NodeJS.LTS
 - **F9:** شروع ضبط؛ با زدن دوباره، پایان و نوشتن متن.
 - **Esc:** لغو ضبط. فقط وقتی ضبط در جریان است کار می‌کند.
 - ضبط بعد از ۱۰ دقیقه خودش تمام می‌شود.
-- روشن و خاموش کردن: `start.bat` و `stop.bat`. حذف کامل: `uninstall.bat`.
+- روشن و خاموش کردن: `start.bat` و `stop.bat`. حذف کامل: `uninstall.bat`، که تاریخچه و فهرست اصلاح شما را هم پاک می‌کند.
 
 ### وقتی کلمه‌ای را غلط می‌نویسد
 
@@ -68,7 +68,7 @@ Press F9, speak Persian, press F9 again. The text is pasted at the cursor in wha
 
 **Install:** you need Windows, Python 3.10+ and Node.js 18+ (`winget install Python.Python.3.13` and `winget install OpenJS.NodeJS.LTS`). Download this repository as a ZIP, unpack it somewhere permanent, and double-click `install.bat`. It downloads about 38 MB from Hugging Face at pinned versions and checks their SHA-256. The internet is only needed for this step.
 
-**Use:** F9 starts and stops, Esc cancels, a recording ends by itself after 10 minutes. `start.bat`, `stop.bat` and `uninstall.bat` do what they say.
+**Use:** F9 starts and stops, Esc cancels, a recording ends by itself after 10 minutes. `start.bat`, `stop.bat` and `uninstall.bat` do what they say; uninstalling also deletes your history and corrections.
 
 **Fix a word it gets wrong:** add the wrong and right spelling to `%LOCALAPPDATA%\dictate-fa\corrections.json`. The app reads the change by itself.
 
@@ -82,7 +82,7 @@ This is a personal project, shared as it is, with no promise of support.
 
 ## Built on
 
-- [tinyasr](https://github.com/dkaraush/tinyasr) by dkaraush, the speech engine (Apache-2.0), in the WebAssembly build of [persian-lombalo-live](https://huggingface.co/spaces/lombalo/persian-lombalo-live) (GPL-3.0)
+- [tinyasr](https://github.com/dkaraush/tinyasr) by dkaraush, the speech engine (Apache-2.0), in the WebAssembly build of [persian-lombalo-live](https://huggingface.co/spaces/lombalo/persian-lombalo-live) (GPL-3.0), whose `engine.js` is also the base of parts of `engine.mjs`
 - [Shenava-Rizeh v1.6](https://huggingface.co/Reza2kn/Shenava-Rizeh-v1.6) by Reza2kn, the Persian model (GPL-3.0)
 - [Silero VAD](https://github.com/snakers4/silero-vad), speech detection (MIT)
 - [Vazirmatn](https://github.com/rastikerdar/vazirmatn) by Saber Rastikerdar, the typeface (OFL-1.1, `fonts/OFL.txt`)
