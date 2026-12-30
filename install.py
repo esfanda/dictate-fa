@@ -45,10 +45,10 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def download() -> None:
-    MODELS.mkdir(parents=True, exist_ok=True)
+def download(models: Path = MODELS) -> None:
+    models.mkdir(parents=True, exist_ok=True)
     for name, (url, digest) in FILES.items():
-        target = MODELS / name
+        target = models / name
         if target.exists() and sha256(target) == digest:
             print(f"  {name}: already here")
             continue

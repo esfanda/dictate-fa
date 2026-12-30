@@ -9,3 +9,5 @@ history.jsonl
 *.ogg
 *.m4a
 *.mp3
+build/
+dist/

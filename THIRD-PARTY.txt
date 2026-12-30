@@ -1,0 +1,82 @@
+dictate-fa: third-party software and data
+==========================================
+
+dictate-fa is free software under the GNU General Public License, version 3 (the file LICENSE
+in this folder). Its source code, and the source of the installer and build scripts:
+    https://github.com/esfanda/dictate-fa
+
+The program folder contains the components below. Each one keeps its own license. Where a
+license text is shipped in this folder, the file is named; the others are at the links given.
+
+
+Speech recognition and model
+----------------------------
+
+1. tinyasr, the speech engine (WebAssembly build)
+   License: Apache License 2.0
+   Source:  https://github.com/dkaraush/tinyasr
+   License text: https://github.com/dkaraush/tinyasr/blob/main/LICENSE
+
+2. persian-lombalo-live, the WebAssembly build and the base of parts of engine.mjs
+   License: GNU General Public License 3.0
+   Source:  https://huggingface.co/spaces/lombalo/persian-lombalo-live
+
+3. Shenava-Rizeh v1.6, the Persian speech model (shenava16.tzf)
+   License: GNU General Public License 3.0
+   Source:  https://huggingface.co/Reza2kn/Shenava-Rizeh-v1.6
+
+4. Silero VAD, speech detection (silero_vad.onnx)
+   License: MIT License (Copyright (c) 2020-present Silero Team)
+   Source:  https://github.com/snakers4/silero-vad
+   License text: https://github.com/snakers4/silero-vad/blob/master/LICENSE
+
+
+Typeface
+--------
+
+5. Vazirmatn, the typeface in the fonts folder
+   License: SIL Open Font License 1.1 (text in fonts/OFL.txt)
+   Copyright 2015 The Vazirmatn Project Authors
+   Source:  https://github.com/rastikerdar/vazirmatn
+
+
+Runtime
+-------
+
+6. Node.js, node.exe (runs engine.mjs)
+   License: see NODE-LICENSE.txt in this folder (the Node.js license file)
+   Source:  https://github.com/nodejs/node   (binary: https://nodejs.org)
+
+7. Python, the runtime inside dictate-fa.exe and dictate-fa-cli.exe
+   License: Python Software Foundation License, version 2
+   Source:  https://www.python.org   (license: https://docs.python.org/3/license.html)
+
+8. numpy
+   License: BSD-3-Clause, with 0BSD, MIT and CC0-1.0 for some bundled parts
+   Source:  https://github.com/numpy/numpy
+
+9. sounddevice, the microphone interface
+   License: MIT License
+   Source:  https://github.com/spatialaudio/python-sounddevice
+
+10. PortAudio, the audio library that sounddevice loads (libportaudio64bit.dll)
+    License: MIT License
+    Source:  http://www.portaudio.com
+
+11. Pillow, image drawing for the recording card
+    License: MIT-CMU (historical permission notice, also called HPND)
+    Source:  https://github.com/python-pillow/Pillow
+
+12. PyInstaller, which packed the Python program into dictate-fa.exe
+    License: GNU General Public License 2.0 or later, with a special exception that allows
+             programs built with PyInstaller to be distributed under any license
+    Source:  https://github.com/pyinstaller/pyinstaller
+
+
+Installer
+---------
+
+13. Inno Setup, the tool that made dictate-fa-setup.exe, and its Farsi language file
+    Source:  https://jrsoftware.org/isinfo.php
+             https://github.com/jrsoftware/issrc (the Farsi.isl file is from its
+             Files/Languages/Unofficial folder, translation by Peyman Mohammadi)

@@ -32,11 +32,12 @@ from pathlib import Path
 
 import numpy as np
 
+from apphome import FROZEN, HOME
 from questions import mark_questions
 
-HERE = Path(__file__).resolve().parent
+HERE = HOME
 APP_DIR = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "dictate-fa"
-MODELS_DIR = APP_DIR / "models"
+MODELS_DIR = HERE / "models" if FROZEN else APP_DIR / "models"   # the installer puts them next to the .exe
 HISTORY_PATH = APP_DIR / "history.jsonl"
 LOG_PATH = APP_DIR / "dictation.log"
 DEFAULT_CORRECTIONS = HERE / "corrections.json"
@@ -261,6 +262,14 @@ def f32_bytes(samples) -> bytes:
 
 # ---- speech engine (Node child, owned by one thread) ----
 
+def node_exe() -> str:
+    """The bundled node.exe (installed app), else Node.js on PATH, else the default install folder."""
+    bundled = HERE / "node.exe"
+    if bundled.exists():
+        return str(bundled)
+    return shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
+
+
 class Engine(threading.Thread):
     """Owns the Node process. All engine I/O happens on this thread.
 
@@ -312,7 +321,7 @@ class Engine(threading.Thread):
         return self._spawn()
 
     def _spawn(self) -> bool:
-        node = shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
+        node = node_exe()
         try:
             self.proc = subprocess.Popen(
                 [node, str(ENGINE_PATH), str(MODELS_DIR)],

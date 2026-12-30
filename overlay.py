@@ -16,6 +16,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageTk
 
+from apphome import HOME
+
 BG = (22, 22, 22)
 FG = (245, 245, 245)
 SOFT = (208, 208, 208)
@@ -24,7 +26,7 @@ FAINT = (105, 105, 105)
 ACCENT = (232, 98, 44)
 IDLE = (70, 70, 70)
 FONT = "Vazirmatn"          # loaded from the fonts folder, for this program only
-FONTS_DIR = Path(__file__).resolve().parent / "fonts"
+FONTS_DIR = HOME / "fonts"
 
 WIDTH = 460                 # logical pixels, scaled by the screen's zoom
 PAD = 20
