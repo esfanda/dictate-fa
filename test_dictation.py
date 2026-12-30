@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import dictation  # noqa: E402
+from questions import mark_questions  # noqa: E402
 
 ZWNJ = "\u200c"
 
@@ -266,6 +267,24 @@ class PasteTests(unittest.TestCase):
         finally:
             win.close()
         print(f"\ntyping: sent_ok={ok} text_matches={got == self.TYPED}")
+
+
+class QuestionTests(unittest.TestCase):
+    def test_questions_get_the_mark(self):
+        for said in ("آیا این درست کار می‌کنه.", "چرا این کار رو کردی", "می‌شه اینو برام بفرستی.",
+                     "این فایل رو فرستادی یا نه.", "مگه قرار نبود فردا باشه."):
+            self.assertEqual(mark_questions(said), said.rstrip(".") + "؟")
+
+    def test_statements_are_left_alone(self):
+        for said in ("نمی‌دونم چرا کار نمی‌کنه.", "بگو چه کار کنم.", "چند تا فایل فرستادم.",
+                     "هر چی گفتم بنویس.", "فردا میام.", "چه خوب!", ""):
+            self.assertEqual(mark_questions(said), said)
+
+    def test_only_the_question_in_a_longer_text_changes(self):
+        self.assertEqual(mark_questions("سلام. چرا نیومدی. منتظرت بودم."), "سلام. چرا نیومدی؟ منتظرت بودم.")
+
+    def test_unfinished_line_of_a_long_file_is_left_alone(self):
+        self.assertEqual(mark_questions("چرا این کار", open_end=False), "چرا این کار")
 
 
 if __name__ == "__main__":

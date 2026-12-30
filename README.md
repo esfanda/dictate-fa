@@ -35,6 +35,10 @@ winget install OpenJS.NodeJS.LTS
 - ضبط بعد از ۱۰ دقیقه خودش تمام می‌شود.
 - روشن و خاموش کردن: `start.bat` و `stop.bat`. حذف کامل: `uninstall.bat`، که تاریخچه و فهرست اصلاح شما را هم پاک می‌کند.
 
+### علامت سؤال
+
+علامت سؤال آخر جمله‌های پرسشی را خود برنامه می‌گذارد. این کار را از روی کلمه‌ها انجام می‌دهد؛ سؤالی که فقط با لحن پرسیده شود، معمولا علامت نمی‌گیرد.
+
 ### وقتی کلمه‌ای را غلط می‌نویسد
 
 فایل <code dir="ltr">%LOCALAPPDATA%\dictate-fa\corrections.json</code> را باز کنید و شکل غلط و درست کلمه را اضافه کنید. لازم نیست برنامه را دوباره روشن کنید.
@@ -71,6 +75,8 @@ Press F9, speak Persian, press F9 again. The text is pasted at the cursor in wha
 **Use:** F9 starts and stops, Esc cancels, a recording ends by itself after 10 minutes. `start.bat`, `stop.bat` and `uninstall.bat` do what they say; uninstalling also deletes your history and corrections.
 
 **Fix a word it gets wrong:** add the wrong and right spelling to `%LOCALAPPDATA%\dictate-fa\corrections.json`. The app reads the change by itself.
+
+**Question marks:** added at the end of a question from its words. A question made by tone of voice alone usually does not get one.
 
 **Limits:** Persian only, Windows only. English words usually come out in Persian letters unless they are in the corrections file, names are often wrong, and it does not tidy up repeats and pauses.
 

@@ -32,6 +32,8 @@ from pathlib import Path
 
 import numpy as np
 
+from questions import mark_questions
+
 HERE = Path(__file__).resolve().parent
 APP_DIR = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "dictate-fa"
 MODELS_DIR = APP_DIR / "models"
@@ -906,7 +908,7 @@ class App:
         if source == "failed":
             self.overlay.message(TXT_NO_ANSWER, 4)
             return
-        text = self.corrections.apply(raw.strip())
+        text = mark_questions(self.corrections.apply(raw.strip()))
         if not text:
             log.info("nothing recognised (%.1f s)", duration)
             self.overlay.message(TXT_NOTHING, 2)
@@ -999,7 +1001,7 @@ def transcribe_file(path: str, stream: bool) -> int:
     if item[0] != "result" or item[3] == "failed":
         print("the engine failed", file=sys.stderr)
         return 1
-    text = corrections.apply(item[1].strip())
+    text = mark_questions(corrections.apply(item[1].strip()))
     print(f"[{item[3]}] {samples.size / RATE:.2f} s audio, {time.monotonic() - started:.2f} s total", file=sys.stderr)
     print(text)
     return 0
