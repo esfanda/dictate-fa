@@ -37,7 +37,7 @@ winget install OpenJS.NodeJS.LTS
 
 ### وقتی کلمه‌ای را غلط می‌نویسد
 
-فایل `%LOCALAPPDATA%\dictate-fa\corrections.json` را باز کنید و شکل غلط و درست کلمه را اضافه کنید. لازم نیست برنامه را دوباره روشن کنید.
+فایل <code dir="ltr">%LOCALAPPDATA%\dictate-fa\corrections.json</code> را باز کنید و شکل غلط و درست کلمه را اضافه کنید. لازم نیست برنامه را دوباره روشن کنید.
 
 <div dir="ltr">
 
@@ -56,9 +56,9 @@ winget install OpenJS.NodeJS.LTS
 
 ### حریم خصوصی
 
-صدا ذخیره نمی‌شود. متن دیکته‌ها در `%LOCALAPPDATA%\dictate-fa\history.jsonl` روی کامپیوتر خودتان می‌ماند تا متنی گم نشود؛ هر وقت خواستید پاکش کنید.
+صدا ذخیره نمی‌شود. متن دیکته‌ها در <code dir="ltr">%LOCALAPPDATA%\dictate-fa\history.jsonl</code> روی کامپیوتر خودتان می‌ماند تا متنی گم نشود؛ هر وقت خواستید پاکش کنید.
 
-این یک پروژه‌ی شخصی است و پشتیبانی آن را قول نمی‌دهم. اگر به دردتان خورد، آزادید تغییرش بدهید.
+این یک پروژه‌ی شخصی است و پشتیبانی آن را قول نمی‌دهم. اگر به دردتان خورد، آزادید تغییرش بدهید. سازنده: [erfandigital.com](https://erfandigital.com)
 
 </div>
 
@@ -78,7 +78,7 @@ Press F9, speak Persian, press F9 again. The text is pasted at the cursor in wha
 
 **Transcribe a file** (needs ffmpeg): `%LOCALAPPDATA%\dictate-fa\venv\Scripts\python.exe dictation.py --file audio.wav`
 
-This is a personal project, shared as it is, with no promise of support.
+This is a personal project, shared as it is, with no promise of support. Made by [erfandigital.com](https://erfandigital.com).
 
 ## Built on
 
